@@ -1,0 +1,291 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --page-bg: #e8edf4;
+  --card-bg: #ffffff;
+  --ink: #17233d;
+  --ink-soft: #5b6784;
+  --line: #e2e7f0;
+  --primary: #2f4fd8;
+  --primary-dark: #2340b8;
+  --coin: #ffc84a;
+  --danger: #d6453d;
+  --danger-bg: #fdeceb;
+  --radius: 18px;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  margin-bottom: 8px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+/* ---------- Total card (the one bold element) ---------- */
+.total-card {
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 12px 28px rgba(23, 35, 61, 0.22);
+}
+
+.total-label {
+  color: #b8c2dc;
+  font-size: 1rem;
+}
+
+.total-amount {
+  color: var(--coin);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  word-break: break-all;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(23, 35, 61, 0.06);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+/* ---------- Form ---------- */
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.field:last-child {
+  flex: 0 0 140px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: #f6f8fc;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+input::placeholder {
+  color: #9aa4bd;
+}
+
+input:hover {
+  border-color: var(--line);
+}
+
+input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary);
+}
+
+.error-message {
+  min-height: 1.4em;
+  margin: 10px 0 6px;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.add-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background: var(--primary);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.add-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.add-button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--coin);
+  outline-offset: 2px;
+}
+
+/* ---------- Expense list ---------- */
+.expense-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+.expense-item:hover {
+  background: #f6f8fc;
+}
+
+.expense-name {
+  flex: 1;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.expense-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.delete-button {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.delete-button:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 28px 12px 12px;
+  color: var(--ink-soft);
+}
+
+.empty-state svg {
+  color: var(--primary);
+  opacity: 0.55;
+  margin-bottom: 6px;
+}
+
+.empty-state h3 {
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+/* Used by JavaScript to show/hide things */
+.hidden {
+  display: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 520px) {
+  .container {
+    padding-top: 32px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .total-amount {
+    font-size: 2.4rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .field:last-child {
+    flex: 1;
+  }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
