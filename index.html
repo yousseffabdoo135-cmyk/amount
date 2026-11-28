@@ -11,20 +11,51 @@
 
     <!-- Header -->
     <header class="header">
-      <h1>Daily Expense Tracker</h1>
-      <p>Write down what you spend each day and see where your money goes.</p>
+      <div>
+        <h1>Daily Expense Tracker</h1>
+        <p>Write down what you spend each day and see where your money goes.</p>
+      </div>
+      <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme">🌙</button>
     </header>
 
-    <!-- Total -->
-    <section class="total-card" aria-live="polite">
-      <span class="total-label">Total spent</span>
-      <span class="total-amount" id="total-amount">$0.00</span>
+    <!-- Dashboard -->
+    <section class="stats" aria-live="polite">
+      <div class="total-card">
+        <span class="total-label">Total spent</span>
+        <span class="total-amount" id="total-amount">$0.00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Today</span>
+        <span class="stat-value" id="today-amount">$0.00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">This month</span>
+        <span class="stat-value" id="month-amount">$0.00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Highest expense</span>
+        <span class="stat-value" id="highest-amount">$0.00</span>
+        <span class="stat-note" id="highest-name">None yet</span>
+      </div>
     </section>
 
-    <!-- Add expense form -->
+    <!-- Budget -->
     <section class="card">
+      <h2>Monthly budget</h2>
+      <div class="budget-row">
+        <input type="number" id="budget-input" placeholder="Set monthly limit" min="0" step="0.01" aria-label="Monthly budget">
+        <button type="button" class="secondary-button" id="budget-save">Save budget</button>
+      </div>
+      <div class="progress"><div class="progress-bar" id="budget-bar"></div></div>
+      <p class="budget-text" id="budget-text">No budget set.</p>
+      <p class="budget-warning hidden" id="budget-warning" role="alert"></p>
+    </section>
+
+    <!-- Add / edit form -->
+    <section class="card">
+      <h2 id="form-title">Add expense</h2>
       <form id="expense-form" novalidate>
-        <div class="form-row">
+        <div class="form-grid">
           <div class="field">
             <label for="expense-name">Expense name</label>
             <input type="text" id="expense-name" placeholder="e.g. Coffee" maxlength="40" autocomplete="off">
@@ -33,32 +64,83 @@
             <label for="expense-amount">Amount</label>
             <input type="number" id="expense-amount" placeholder="0.00" min="0" step="0.01">
           </div>
+          <div class="field">
+            <label for="expense-category">Category</label>
+            <select id="expense-category"></select>
+          </div>
+          <div class="field">
+            <label for="expense-date">Date</label>
+            <input type="date" id="expense-date">
+          </div>
+          <div class="field wide">
+            <label for="expense-description">Description (optional)</label>
+            <input type="text" id="expense-description" placeholder="e.g. Morning latte" maxlength="80" autocomplete="off">
+          </div>
         </div>
         <p class="error-message" id="error-message" role="alert"></p>
-        <button type="submit" class="add-button">Add Expense</button>
+        <div class="button-row">
+          <button type="submit" class="add-button" id="submit-button">Add Expense</button>
+          <button type="button" class="secondary-button hidden" id="cancel-edit">Cancel</button>
+        </div>
       </form>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts">
+      <div class="card">
+        <h2>By category</h2>
+        <div class="chart-box"><canvas id="category-chart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>By month</h2>
+        <div class="chart-box"><canvas id="month-chart"></canvas></div>
+      </div>
     </section>
 
     <!-- Expense list -->
     <section class="card">
       <h2>Your expenses</h2>
 
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Search name, category, description" aria-label="Search expenses">
+        <select id="filter-category" aria-label="Filter by category"></select>
+        <select id="filter-period" aria-label="Filter by period">
+          <option value="all">All expenses</option>
+          <option value="month">Current month</option>
+          <option value="date">Specific date</option>
+        </select>
+        <input type="date" id="filter-date" class="hidden" aria-label="Filter date">
+        <select id="sort-select" aria-label="Sort expenses">
+          <option value="newest">Newest date</option>
+          <option value="oldest">Oldest date</option>
+          <option value="highest">Highest amount</option>
+          <option value="lowest">Lowest amount</option>
+        </select>
+      </div>
+
+      <div class="button-row actions">
+        <button type="button" class="secondary-button" id="export-button">Export CSV</button>
+        <button type="button" class="danger-button" id="delete-all-button">Delete all</button>
+      </div>
+
       <ul class="expense-list" id="expense-list"></ul>
 
-      <!-- Empty state (shown when there are no expenses) -->
       <div class="empty-state" id="empty-state">
         <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="8" y="16" width="48" height="34" rx="6"></rect>
           <path d="M8 26h48"></path>
           <circle cx="44" cy="38" r="3"></circle>
         </svg>
-        <h3>No expenses yet</h3>
-        <p>Add your first expense above and it will show up here.</p>
+        <h3 id="empty-title">No expenses yet</h3>
+        <p id="empty-text">Add your first expense above and it will show up here.</p>
       </div>
     </section>
 
   </main>
 
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
